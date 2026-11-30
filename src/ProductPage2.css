@@ -5,192 +5,56 @@
    a full-bleed horizontal row of square slides that runs behind a flat 495px buy box.
    Scoped to this page; the Alpina bundle styles the individual components. */
 
-/* Continuous page gutters (20px on mobile, 24px above), no breakpoint steps */
-.pdp-v2 .container {
-  max-width: calc(100% - 40px) !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+/* Below Tablet L (1023px) the page uses the repo's own layout from product-module.scss and
+   product-showcase.scss. Everything that makes v2 different is in the desktop block below. */
+
+/* ---------- Every width ---------- */
+
+.pdp-v2 .product-module {
+  /* Motion of the arrows and dot clicks. Same curve as the repo's --megamenu-swap-ease */
+  --gallery-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --gallery-dur: 400ms;
 }
 
-@media (min-width: 768px) {
-  .pdp-v2 .container {
-    max-width: calc(100% - 48px) !important;
+/* Slides switch instantly, and the dots with them */
+@media (prefers-reduced-motion: reduce) {
+  .pdp-v2 .product-module {
+    --gallery-dur: 0ms;
   }
 }
 
-.pdp-v2 .product-module {
-  --slide-gap: 4px;
-  --buy-box-width: 495px;
-  --slide-size: min(calc(100vw - 48px), 640px);
-  padding-top: 0;
+/* galleryIndicator.js moves the dots with the slides, so they have no transitions of their own */
+.pdp-v2 :is(.product-showcase, .product-gallery-modal) .swiper-pagination-bullet {
+  transition: none;
 }
 
-/* ---------- Gallery ---------- */
-
-.pdp-v2 .product-module .product-showcase {
-  max-width: none;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: visible;
-  display: block;
+.pdp-v2 :is(.product-showcase, .product-gallery-modal) .swiper-pagination-bullet::after {
+  transition: none;
+  background-color: color-mix(
+    in srgb,
+    var(--color-gray-900, #171717) calc(var(--active, 0) * 100%),
+    var(--color-gray-400, #a1a1a1)
+  );
 }
 
-.pdp-v2 .product-module .product-showcase__main {
-  position: relative;
-  width: 100%;
-  overflow: visible;
+/* Press feedback; a drag lets go of it */
+.pdp-v2 .product-showcase .product-showcase__image--main {
+  transition: transform 160ms var(--easing-ease, ease-out);
 }
 
-.pdp-v2 .product-module .product-showcase__main .swiper {
-  overflow: hidden;
-  width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0;
+.pdp-v2 .product-showcase .swiper:not(.is-dragging) .product-showcase__image--main:active {
+  transform: scale(0.99);
 }
 
-.pdp-v2 .product-module .product-showcase__main .swiper-slide {
-  width: var(--slide-size);
-  height: var(--slide-size);
-  flex-shrink: 0;
-}
-
-.pdp-v2 .product-module .product-showcase__image {
-  width: 100% !important;
-  height: 100% !important;
-  padding: 0 !important;
-  border-radius: 0;
-  background-color: var(--color-gray-100, #f5f5f5);
-}
-
-.pdp-v2 .product-module .product-showcase__main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover !important;
-  object-position: center;
-}
-
-/* Pagination pill + arrows (Figma "Action Bar") */
-/* The controls box spans the visible part of the gallery, so 50% is its centre */
-.pdp-v2 .pdp-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 20px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 37px;
-  padding: 0 20px 0 24px;
-  pointer-events: none;
-}
-
-.pdp-v2 .pdp-controls > * {
-  pointer-events: auto;
-}
-
-.pdp-v2 .pdp-controls .pdp-controls__pagination.swiper-pagination {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  bottom: auto;
-  transform: translate(-50%, -50%);
-  width: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 80px;
-  background: var(--color-gray-200, #e5e5e5);
-}
-
-.pdp-v2 .pdp-controls .swiper-pagination-bullet {
-  width: 4px;
-  height: 4px;
-  margin: 0 !important;
-  border-radius: 80px;
-  background: var(--color-gray-400, #a1a1a1);
-  opacity: 1;
-  transition: width 0.3s var(--easing-ease, ease), background-color 0.3s var(--easing-ease, ease);
-}
-
-.pdp-v2 .pdp-controls .swiper-pagination-bullet-active {
-  width: 24px;
-  background: var(--color-gray-900, #171717);
+@media (prefers-reduced-motion: reduce) {
+  .pdp-v2 .product-showcase .swiper .product-showcase__image--main {
+    transform: none !important;
+  }
 }
 
 .pdp-v2 .pdp-controls__arrows {
   display: flex;
   gap: 4px;
-}
-
-.pdp-v2 .pdp-controls__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 37px;
-  height: 37px;
-  padding: 0;
-  border: 0;
-  border-radius: 50px;
-  background: var(--color-gray-900, #171717);
-  color: #fff;
-  cursor: pointer;
-  transition: transform 80ms ease, opacity 0.2s ease;
-}
-
-.pdp-v2 .pdp-controls__arrow:active {
-  transform: scale(0.96);
-}
-
-.pdp-v2 .pdp-controls__arrow.swiper-button-disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.pdp-v2 .pdp-controls__arrow .icon {
-  width: 16px;
-  height: 16px;
-}
-
-/* ---------- Buy box ---------- */
-
-.pdp-v2 .product-module .row > .col-lg-4 {
-  background: var(--color-white, #fff);
-  padding: 24px;
-}
-
-/* Title 30/1 semi-bold, price 20 semi-bold */
-.pdp-v2 .product-module__title .title {
-  font-size: 30px !important;
-  line-height: 1 !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.6px !important;
-}
-
-.pdp-v2 .product-module__price {
-  font-size: 20px !important;
-  line-height: 1.2 !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.4px !important;
-}
-
-/* Sizes: seven equal columns, 8px gaps */
-.pdp-v2 .product-module .size-selector {
-  max-width: none;
-}
-
-.pdp-v2 .product-module .size-selector__list {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.pdp-v2 .product-module .size-selector__item-label {
-  width: 100%;
-  min-width: 0;
 }
 
 /* Store availability and product number rows */
@@ -203,40 +67,419 @@
   height: 12px;
 }
 
-/* Vertical rhythm from the design: size to button 16, button to rows 24, row to row 12, then 36.
-   The content column is a 36px grid, so the differences are taken off with negative margins. */
-.pdp-v2 .product-module .product-module__button-group {
-  margin-top: -20px;
-}
-
-.pdp-v2 .product-module__find-store {
-  margin-top: -12px;
-}
-
-.pdp-v2 .product-module__find-store.product-module__product-number {
-  margin-top: -24px;
-}
-
 /* Not part of the design */
-.pdp-v2 .product-module .color-selector,
 .pdp-v2 .product-module__content-footer .product-module__info-row {
   display: none;
 }
 
-/* The product row bleeds to the viewport edges at every width */
-.pdp-v2 .product-module__inner > .container {
-  max-width: none !important;
-  width: 100%;
+.pdp-v2 .pdp-controls {
+  display: none;
 }
 
-.pdp-v2 .product-module .row {
-  margin-left: 0;
-  margin-right: 0;
+/* ---------- Product gallery modal: one full-size image, left and right ---------- */
+
+.pdp-v2 .product-gallery-modal {
+  overflow: hidden;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__inner,
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main,
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper {
+  overflow: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper.is-dragging {
+  cursor: grabbing;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper-wrapper {
+  flex-direction: row;
+  gap: 0;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper-slide {
+  display: flex !important;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The whole image, as large as the screen allows, with nothing behind it */
+.pdp-v2 .product-gallery-modal .product-gallery-modal__image,
+.pdp-v2 .product-gallery-modal .product-gallery-modal__image-inner {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: inherit;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__image img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: contain;
+  transition: transform var(--gallery-dur) var(--gallery-ease);
+}
+
+/* Zoom (galleryZoom.js) */
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper.can-zoom:not(.is-dragging, .is-zoomed) {
+  cursor: zoom-in;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper.is-zoomed {
+  cursor: zoom-out;
+  touch-action: none;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper.is-zoomed.is-panning {
+  cursor: grabbing;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main .swiper-wrapper {
+  transition-timing-function: var(--gallery-ease);
+}
+
+/* The main gallery's indicator: values from .swiper-pagination in the repo's product-showcase.scss.
+   36px centres it on the phone arrows. */
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main > .swiper-pagination {
+  position: absolute;
+  top: auto;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: calc(100% - 60px);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 80px;
+  background-color: var(--color-gray-200);
+  line-height: 1;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__main > .swiper-pagination-lock {
+  display: none;
+}
+
+.pdp-v2 .product-gallery-modal .swiper-pagination-bullet {
+  position: relative;
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  margin: 0 !important;
+  border-radius: 80px;
+  background: transparent;
+  opacity: 1;
+}
+
+.pdp-v2 .product-gallery-modal .swiper-pagination-bullet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Same distances from the edge as the repo's close button */
+.pdp-v2 .product-gallery-modal .product-gallery-modal__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 9;
+  margin-top: -18px;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--prev {
+  left: 40px;
+}
+
+.pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--next {
+  right: 40px;
+}
+
+.pdp-v2 .product-gallery-modal--single-slide .product-gallery-modal__arrow {
+  display: none;
+}
+
+@media (max-width: 1022px) {
+  .pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--prev {
+    left: 20px;
+  }
+
+  .pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--next {
+    right: 20px;
+  }
+}
+
+/* On phones the arrows sit below the image instead of on it */
+@media (max-width: 767px) and (orientation: portrait) {
+  .pdp-v2 .product-gallery-modal .product-gallery-modal__arrow {
+    top: auto;
+    bottom: 24px;
+  }
+
+  .pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--prev {
+    left: 16px;
+  }
+
+  .pdp-v2 .product-gallery-modal .product-gallery-modal__arrow--next {
+    right: 16px;
+  }
+}
+
+/* ---------- Below Tablet L: the repo layout ---------- */
+
+@media (max-width: 1022px) {
+  /* develop's padding under the header; our copy of _general.scss still adds 45px */
+  .pdp-v2 main {
+    padding-top: var(--header-height, 60px) !important;
+  }
+
+  /* The fixed add to cart bar is all this group holds here, so it must not take up a grid row */
+  .pdp-v2 .product-module__button-group,
+  .pdp-v2 .product-module__add-to-cart-wrapper {
+    display: contents;
+  }
+
+  /* 12px between the rows, as in the repo: the 48px grid gap is taken off */
+  .pdp-v2 .product-module__find-store {
+    margin-top: -36px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* From develop's _utility_class.scss */
+  .pdp-v2 .product-showcase .swiper-slide {
+    scroll-snap-align: start;
+  }
+
+  /* Images fill an exact 1:1 box. The repo's padding makes it 12px taller than wide, and it contains the image */
+  .pdp-v2 .product-module .product-showcase__image {
+    height: auto;
+    padding: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pdp-v2 .product-module .product-showcase__image-inner,
+  .pdp-v2 .product-module .product-showcase__image-inner img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pdp-v2 .product-module .product-showcase__image-inner img {
+    object-fit: cover !important;
+  }
 }
 
 /* ---------- Tablet L and up: gallery and buy box share one grid cell ---------- */
 
 @media (min-width: 1023px) {
+  /* Continuous 24px page gutters, no breakpoint steps */
+  .pdp-v2 .container {
+    max-width: calc(100% - 48px) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .pdp-v2 .product-module {
+    --slide-gap: 4px;
+    --buy-box-width: 495px;
+    padding-top: 0;
+  }
+
+  /* ---------- Gallery ---------- */
+
+  .pdp-v2 .product-module .product-showcase__main .swiper-wrapper {
+    transition-timing-function: var(--gallery-ease);
+  }
+
+  .pdp-v2 .product-module .product-showcase {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    display: block;
+  }
+
+  .pdp-v2 .product-module .product-showcase__main {
+    position: relative;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .pdp-v2 .product-module .product-showcase__main .swiper {
+    overflow: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pdp-v2 .product-module .product-showcase__main .swiper [data-modal-slide] {
+    cursor: grab;
+  }
+
+  .pdp-v2 .product-module .product-showcase__main .swiper.is-dragging,
+  .pdp-v2 .product-module .product-showcase__main .swiper.is-dragging * {
+    cursor: grabbing;
+  }
+
+  .pdp-v2 .product-module .product-showcase__main .swiper-slide {
+    width: var(--slide-size);
+    height: var(--slide-size);
+    flex-shrink: 0;
+  }
+
+  .pdp-v2 .product-module .product-showcase__image {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border-radius: 0;
+    background-color: var(--color-gray-100, #f5f5f5);
+  }
+
+  .pdp-v2 .product-module .product-showcase__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important;
+    object-position: center;
+  }
+
+  /* Arrows (Figma "Action Bar"). The pagination pill is the repo's own, styled in product-showcase.scss */
+  .pdp-v2 .pdp-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 37px;
+    padding: 0 20px 0 24px;
+    pointer-events: none;
+  }
+
+  .pdp-v2 .pdp-controls > * {
+    pointer-events: auto;
+  }
+
+  /* Set by the repo's product-showcase.twig when there is only one image */
+  .pdp-v2 .product-showcase--single-slide .pdp-controls__arrows {
+    display: none;
+  }
+
+  .pdp-v2 .pdp-controls__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    padding: 0;
+    border: 0;
+    border-radius: 50px;
+    background: var(--color-gray-900, #171717);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 160ms var(--easing-ease, ease-out);
+  }
+
+  .pdp-v2 .pdp-controls__arrow:active {
+    transform: scale(0.96);
+  }
+
+  .pdp-v2 .pdp-controls__arrow .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* ---------- Buy box ---------- */
+
+  .pdp-v2 .product-module .row > .col-lg-4 {
+    background: var(--color-white, #fff);
+    padding: 24px;
+  }
+
+  /* Desktop spacing as designed; develop uses 8px and 2px */
+  .pdp-v2 .product-module .tag-list {
+    margin-bottom: 10px;
+  }
+
+  .pdp-v2 .product-module .product-module__sub-title {
+    margin-top: 5px;
+  }
+
+  /* Title 30/1 semi-bold, price 20 semi-bold */
+  .pdp-v2 .product-module__title .title {
+    font-size: 30px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.6px !important;
+  }
+
+  .pdp-v2 .product-module__price {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.4px !important;
+  }
+
+  /* Sizes: seven equal columns, 8px gaps */
+  .pdp-v2 .product-module .size-selector {
+    max-width: none;
+  }
+
+  .pdp-v2 .product-module .size-selector__list {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pdp-v2 .product-module .size-selector__item-label {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Vertical rhythm from the design: size to button 16, button to rows 24, row to row 12, then 36.
+     The content column is a 36px grid, so the differences are taken off with negative margins. */
+  .pdp-v2 .product-module .product-module__button-group {
+    margin-top: -20px;
+  }
+
+  .pdp-v2 .product-module__find-store {
+    margin-top: -12px;
+  }
+
+  .pdp-v2 .product-module__find-store.product-module__product-number {
+    margin-top: -24px;
+  }
+
+  /* The product row bleeds to the viewport edges at every width */
+  .pdp-v2 .product-module__inner > .container {
+    max-width: none !important;
+    width: 100%;
+  }
+
+  .pdp-v2 .product-module .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
   .pdp-v2 .product-module {
     --slide-size: min(
       calc(100svh - var(--header-height, 0px)),
@@ -275,40 +518,29 @@
     min-height: var(--slide-size);
   }
 
+  /* When the gallery is taller than the buy box, the buy box content sticks under the navbar until
+     it reaches the gallery bottom (the end of the white panel). When it's taller, this does nothing
+     and the gallery sticks instead. */
+  .pdp-v2 .product-module .row > .col-lg-4 > .product-module__content {
+    position: sticky;
+    top: var(--header-height, 0px);
+  }
+
   /* Controls span the gallery area left of the buy box; arrows end 20px before it */
   .pdp-v2 .pdp-controls {
     right: var(--buy-box-width);
+  }
+
+  /* The repo only shows its pagination below Tablet L; here it also sits centred in the visible part
+     of the gallery, level with the arrows (20px + half of 37px, minus half of the 12px pill) */
+  .pdp-v2 .product-showcase .swiper-pagination:not(.swiper-pagination-lock) {
+    display: flex;
+    left: calc((100% - var(--buy-box-width)) / 2);
+    bottom: 32.5px;
   }
 
   /* The slider is as tall as the slide */
   .pdp-v2 .product-module .product-showcase__main {
     height: var(--slide-size);
   }
-}
-
-/* ---------- Below Tablet L: slider on top with the next slide peeking, buy box underneath ---------- */
-
-@media (max-width: 1022px) {
-  /* The site adds 45px under the header below Tablet L; the gallery sits flush under the navbar instead */
-  .pdp-v2 main {
-    padding-top: var(--header-height, 102px) !important;
-  }
-
-  .pdp-v2 .product-module .product-showcase__main .swiper {
-    padding-left: 24px;
-  }
-
-  .pdp-v2 .product-module .row > .col-lg-8 {
-    padding: 0;
-  }
-
-  .pdp-v2 .product-module__tag-list {
-    padding: 16px 24px 0;
-  }
-
-  .pdp-v2 .pdp-controls__arrows {
-    display: none;
-  }
-
-
 }

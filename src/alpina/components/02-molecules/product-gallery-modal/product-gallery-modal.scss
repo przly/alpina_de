@@ -247,6 +247,10 @@
 
 		.swiper {
 			height: 652px;
+			overflow-x: hidden;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			scrollbar-width: none;
 
 			// Tablet L and down
 			@media #{$breakpoint-md-down} {
@@ -254,31 +258,17 @@
 			}
 		}
 
-		// ##################################################
+		.swiper-wrapper {
+			height: auto;
+			transform: none !important;
+		}
+
+		.swiper-slide {
+			height: 120px;
+		}
 
 		.swiper-scrollbar {
-			position: absolute;
-			bottom: 0;
-			left: 0;
-			top: 0;
-			right: 0;
-			margin-top: 0;
-			height: 100%;
-			width: 4px;
-			border-radius: 4px;
-			background-color: var(--color-gray-100);
-
-			// ##################################################
-
-			.swiper-scrollbar-drag {
-				border-radius: 4px;
-				background-color: var(--color-gray-950);
-
-				// Clickable Area
-				&::before {
-					transform: scaleX(2);
-				}
-			}
+			display: none;
 		}
 	}
 

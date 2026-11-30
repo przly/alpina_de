@@ -10,7 +10,8 @@ npm run dev
 `npm run dev` / `npm run build` first compile the Alpina SCSS in
 `src/alpina` into `src/alpina/css/bundle.css` (gitignored), mirroring the
 repo's gulp CSS task. Routes: `/` (product card), `/hero-module`,
-`/activities-module`, `/language-popup`, `/side-cart`, `/navigation`. A route switcher sits in the
+`/activities-module`, `/language-popup`, `/side-cart`, `/navigation`, `/product`,
+`/product-2`. A route switcher sits in the
 top-right corner of every page from `1024px` up (sandbox-only, not part of Alpina).
 
 ## product-card animation changes and fixes
@@ -185,3 +186,51 @@ black backdrop dims the list underneath on the same timing. "Nazaj" is the gray
 bottom bar stays visible over the dropdown, rows fill gray-100 edge to edge on
 press, and links sit `12px` apart. Not ported: the search results dropdown,
 the language popup trigger and real link targets.
+
+## product detail v2 (`product-module` + `product-showcase` + `product-gallery-modal`)
+
+Product page on `/product-2`, built on `164-1-alpina-prenova` `develop`
+(`8554f27`, 2026-11-30). The SCSS of `product-module`, `product-showcase`,
+`size-selector`, `breadcrumbs` and `product-gallery-modal` is synced verbatim.
+Everything else is in:
+
+- `src/ProductPage2.css`: overrides, scoped under `.pdp-v2`
+- `src/ProductPage2.jsx`: sets up the gallery for each breakpoint
+- `src/pdp/galleryMotion.js`: arrows, trackpad swipe, drag, settle
+- `src/pdp/galleryIndicator.js`: pagination dots
+- `src/pdp/galleryZoom.js`: lightbox zoom
+- `src/pdp/body-2.html`: rendered markup, to be ported to Twig
+
+What changed against `develop`:
+
+- **Desktop gallery (`1023px` up).** A looping row of 1:1 images behind a
+  `495px` buy box, no thumbnails. Images follow the trackpad or drag 1:1 and
+  settle on an image with a velocity-matched spring. A swipe needs clear
+  sideways intent, so vertical scrolling passes through, and it blocks the
+  browser's back gesture. Arrows `400ms` `cubic-bezier(0.32, 0.72, 0, 1)`;
+  every click counts. Images press to `scale(0.99)`.
+- **Below `1023px`** it is the `develop` layout. Up to `767px` images fill a
+  1:1 box.
+- **Indicator.** The repo's pill, at most 7 dots; the dash follows the
+  slides' position every frame. Also on desktop and in the lightbox.
+- **Buy box.** Desktop order: color, sizes, add to cart, store availability,
+  product number (new row), promo codes. Save, compare, installments and
+  points are left out. Store availability is gray-500.
+- **Lightbox.** One uncropped image at a time, left and right, looping, with
+  dark arrows, indicator and arrow keys; no thumbnails or gray box. Click
+  zooms to 2x at that spot, drag or scroll pans, click zooms out.
+- **Reduced motion:** arrows, settle, zoom and press have no animation.
+
+Not ported / for the FE team:
+
+- Put it behind a variation (e.g. `select__variation`), or every product
+  page changes.
+- The product number button needs `data-copy-button` + `data-copy-text`.
+- Labels, tags and promo codes are hardcoded.
+- The desktop and mobile galleries ignore `select__image_cropping` and crop
+  photos that aren't square.
+- Images 1 and 2 are test images (`test-horizontal.png`,
+  `test-vertical.png`).
+- Syncing the shared SCSS also changed `/product`.
+- Tested in headless Chrome only: not in Safari, on phones or on a real
+  trackpad.

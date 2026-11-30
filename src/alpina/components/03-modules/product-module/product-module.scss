@@ -40,7 +40,7 @@
 
 		// Tablet P and down
 		@media #{$breakpoint-sm-down} {
-			margin-bottom: 26px;
+			margin-bottom: 8px;
 		}
 
 		// Tablet P Only
@@ -66,21 +66,52 @@
 
 	.breadcrumbs {
 		margin-bottom: 24px;
+		font-size: 10px;
+
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			font-size: 12px;
+			margin-bottom: 0;
+		}
+	}
+
+	// ##################################################
+
+	&__tag-list {
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			position: absolute;
+			top: 8px;
+			left: 18px;
+			z-index: 6;
+			max-width: calc(100% - 36px);
+		}
 	}
 
 	// ##################################################
 
 	.tag-list {
-		margin-bottom: 10px;
+		margin-bottom: 8px;
+		align-items: flex-start;
+
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			margin-bottom: 0;
+		}
 	}
 
 	// ##################################################
 
 	&__sku,
 	&__sub-title {
-		margin-top: 5px;
+		margin-top: 2px;
 		letter-spacing: 0.24px;
 		color: var(--color-gray-500);
+
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			margin-top: 4px;
+		}
 	}
 
 	// ##################################################
@@ -89,6 +120,11 @@
 		display: grid;
 		grid-gap: 24px;
 		margin-bottom: 44px;
+
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			margin-bottom: 24px;
+		}
 	}
 
 	// ##################################################
@@ -105,6 +141,13 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 10px;
+
+		// Mobile
+		@media #{$breakpoint-xs-only} {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 4px;
+		}
 
 		.product-module__lowest-price {
 			justify-content: flex-end;
@@ -124,6 +167,11 @@
 
 		.title--h6 {
 			letter-spacing: 0.4px;
+
+			// Tablet P and down
+			@media #{$breakpoint-sm-down} {
+				font-size: 20px;
+			}
 		}
 	}
 
@@ -151,8 +199,63 @@
 
 	// ##################################################
 
+	.size-selector {
+		&__list {
+			// Mobile
+			@media #{$breakpoint-xs-only} {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 0;
+				grid-gap: 8px;
+			}
+		}
+
+		&__item {
+			// Mobile
+			@media #{$breakpoint-xs-only} {
+				width: 100%;
+			}
+
+			&-label {
+				// Mobile
+				@media #{$breakpoint-xs-only} {
+					min-width: 100%;
+				}
+			}
+		}
+	}
+
+	// ##################################################
+
 	.color-selector {
 		margin-bottom: 24px;
+
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			order: -1;
+			display: flex;
+			flex-direction: column-reverse;
+			margin-bottom: 16px;
+		}
+
+		// ##################################################
+
+		&__title {
+			// Tablet P and down
+			@media #{$breakpoint-sm-down} {
+				margin-bottom: 0;
+				margin-top: 8px;
+			}
+		}
+
+		// ##################################################
+
+		&__body {
+			// Tablet P and down
+			@media #{$breakpoint-sm-down} {
+				gap: 4px;
+			}
+		}
 	}
 
 	// ##################################################
@@ -177,10 +280,29 @@
 
 	// ##################################################
 
+	&__code-row {
+		.btn {
+			margin-left: auto;
+		}
+	}
+
+	// ##################################################
+
 	&__content {
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			display: flex;
+			flex-direction: column;
+		}
+
 		&-inner {
 			display: grid;
 			grid-gap: 36px;
+
+			// Tablet P and down
+			@media #{$breakpoint-sm-down} {
+				grid-gap: 48px;
+			}
 		}
 	}
 
@@ -207,41 +329,25 @@
 
 		// ##################################################
 
-		&--secondary {
-			// Mobile
-			@media #{$breakpoint-xs-only} {
-				flex-direction: column;
-				gap: 10px;
-				align-items: flex-start;
-			}
-		}
-
-		// ##################################################
-
 		&--addon {
 			// Mobile
 			@media #{$breakpoint-xs-only} {
-				padding: 36px 8px 8px 8px;
+				padding: 8px;
 			}
 
 			// ##################################################
 
 			.promotion-card__button {
-				// Mobile
-				@media #{$breakpoint-xs-only} {
-					position: absolute;
-					top: 8px;
-					right: 4px;
+				// Tablet P and down
+				@media #{$breakpoint-sm-down} {
+					margin-left: auto;
 				}
 			}
 
 			// ##################################################
 
 			.promotion-card__image {
-				// Mobile
-				@media #{$breakpoint-xs-only} {
-					width: 60px;
-				}
+				flex-shrink: 0;
 			}
 		}
 	}
@@ -253,21 +359,30 @@
 		flex-wrap: wrap;
 		gap: 12px;
 
-		// Mobile
-		@media #{$breakpoint-xs-only} {
-			flex-direction: column;
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			order: -1;
+			gap: 0 12px;
 		}
 
 		// ##################################################
 
 		.btn {
 			flex: 1;
+
+			&--gray {
+				// Tablet P and down
+				@media #{$breakpoint-sm-down} {
+					min-height: 48px;
+					font-size: 16px;
+				}
+			}
 		}
 	}
 
 	// ##################################################
 
-	&__dealer-btn.btn,
+	&__dealer-btn-wrapper,
 	&__add-to-cart-wrapper {
 		width: 100%;
 		flex: auto;
@@ -275,13 +390,33 @@
 
 	// ##################################################
 
-	&__add-to-cart {
-		flex: auto;
+	&__dealer-btn {
+		width: 100%;
+	}
 
-		// Mobile
-		@media #{$breakpoint-xs-only} {
+	// ##################################################
+
+	&__dealer-btn-wrapper,
+	&__add-to-cart {
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			position: fixed;
+			bottom: 0;
+			left: 0;
+			z-index: 8;
+			background-color: var(--color-white);
+			border-top: 0.5px solid var(--color-gray-200);
+			padding: 12px 20px;
+			box-shadow: 0px -1px 3px 0px #00000005, 0px -5px 5px 0px #00000005, 0px -12px 7px 0px #00000003,
+				0px -21px 8px 0px #00000000, 0px -32px 9px 0px #00000000;
 			width: 100%;
 		}
+	}
+
+	// ##################################################
+
+	&__add-to-cart {
+		flex: auto;
 
 		// ##################################################
 
@@ -311,9 +446,9 @@
 		height: 48px;
 		border-radius: 40px;
 
-		// Mobile
-		@media #{$breakpoint-xs-only} {
-			height: 36px;
+		// Tablet P and down
+		@media #{$breakpoint-sm-down} {
+			margin-bottom: 12px;
 		}
 
 		// ##################################################
@@ -322,13 +457,6 @@
 			width: 30px;
 			height: 44px;
 			font-size: 16px;
-
-			// Mobile
-			@media #{$breakpoint-xs-only} {
-				width: 32px;
-				height: 32px;
-				font-size: 14px;
-			}
 		}
 
 		// ##################################################
@@ -338,23 +466,11 @@
 			height: 44px;
 			border-radius: 50px;
 
-			// Mobile
-			@media #{$breakpoint-xs-only} {
-				width: 32px;
-				height: 32px;
-			}
-
 			// ##################################################
 
 			.icon {
 				width: 16px;
 				height: 16px;
-
-				// Mobile
-				@media #{$breakpoint-xs-only} {
-					width: 12px;
-					height: 12px;
-				}
 			}
 		}
 	}
@@ -473,9 +589,8 @@
 
 		// Mobile
 		@media #{$breakpoint-xs-only} {
-			flex-direction: column;
-			align-items: flex-start;
 			gap: 8px;
+			flex-wrap: wrap;
 		}
 
 		// ##################################################
@@ -556,6 +671,15 @@
 				border-radius: 6px;
 				height: 0;
 				padding-bottom: 100%;
+			}
+		}
+
+		// ##################################################
+
+		.product-showcase {
+			// Tablet P and down
+			@media #{$breakpoint-sm-down} {
+				margin-bottom: 30px;
 			}
 		}
 

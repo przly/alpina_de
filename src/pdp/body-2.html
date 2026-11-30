@@ -1342,7 +1342,7 @@
 							data-modal-slide="1"
 						>
 							<div class="product-showcase__image-inner : covered-pointer">
-								<img src="/pdp/images/product-showcase-1.webp" alt="Image" width="90" height="118" />
+								<img src="/pdp/images/test-horizontal.png" alt="Image" width="90" height="118" />
 							</div>
 						</div>
 					</div>
@@ -1352,7 +1352,7 @@
 							data-modal-slide="2"
 						>
 							<div class="product-showcase__image-inner : covered-pointer">
-								<img src="/pdp/images/product-showcase-2.webp" alt="Image" width="90" height="118" />
+								<img src="/pdp/images/test-vertical.png" alt="Image" width="90" height="118" />
 							</div>
 						</div>
 					</div>
@@ -1438,8 +1438,8 @@
 					</div>
 							</div>
 		</div>
+		<div class="swiper-pagination"></div>
 		<div class="pdp-controls">
-			<div class="pdp-controls__pagination swiper-pagination"></div>
 			<div class="pdp-controls__arrows">
 				<button type="button" class="pdp-controls__arrow pdp-controls__prev" aria-label="Previous image"><i class="icon icon-chevron-left" aria-hidden="true"></i></button>
 				<button type="button" class="pdp-controls__arrow pdp-controls__next" aria-label="Next image"><i class="icon icon-chevron-right" aria-hidden="true"></i></button>
@@ -1593,7 +1593,7 @@
 >
 			<div class="color-selector__title : text--10 : text--md">
 			<p>
-				Colour:
+				Color:
 				<span class="color-selector__selected : text--gray-500" data-selected-color>
 					
 				</span>
@@ -3190,8 +3190,25 @@
 									<span class="btn__icon : d-flex-cc"><i class="icon : icon-close" aria-hidden="true"></i></span>
 			</button>
 
+	<button
+		data-component="at-button"
+		class="btn : btn--dark : btn--only-icon : product-gallery-modal__arrow : product-gallery-modal__arrow--prev"
+		aria-label="Previous image"
+		type="button"
+	>
+		<span class="btn__icon : d-flex-cc"><i class="icon : icon-chevron-left" aria-hidden="true"></i></span>
+	</button>
+	<button
+		data-component="at-button"
+		class="btn : btn--dark : btn--only-icon : product-gallery-modal__arrow : product-gallery-modal__arrow--next"
+		aria-label="Next image"
+		type="button"
+	>
+		<span class="btn__icon : d-flex-cc"><i class="icon : icon-chevron-right" aria-hidden="true"></i></span>
+	</button>
+
 	<div class="product-gallery-modal__inner">
-		<div class="product-gallery-modal__thumb ">
+		<div class="product-gallery-modal__thumb hide">
 			<div class="swiper-scrollbar"></div>
 
 			<div class="swiper : product-gallery-modal__thumb-slider" data-slider="product-gallery-modal-thumb-slider">
@@ -3271,15 +3288,15 @@
 		</div>
 
 		<div class="product-gallery-modal__main">
-			<div class="swiper : product-gallery-modal__main-slider" data-slider="product-gallery-modal-main-slider">
+			<div class="swiper : product-gallery-modal__main-slider" data-slider-v2="product-gallery-modal">
 				<div class="swiper-wrapper" data-lenis-prevent>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
-										src="/pdp/images/product-showcase-1.webp"
+										src="/pdp/images/test-horizontal.png"
 										alt="Image"
 										width="90"
 										height="118"
@@ -3289,11 +3306,11 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
-										src="/pdp/images/product-showcase-2.webp"
+										src="/pdp/images/test-vertical.png"
 										alt="Image"
 										width="90"
 										height="118"
@@ -3303,7 +3320,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3317,7 +3334,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3331,7 +3348,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3345,7 +3362,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3359,7 +3376,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3373,7 +3390,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3387,7 +3404,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3401,7 +3418,7 @@
 						</div>
 											<div class="swiper-slide" data-cap="">
 							<div
-								class="product-gallery-modal__image : product-gallery-modal__image--main : bg-gray-100 : d-flex-cc : rounded-16 : overflow-h : "
+								class="product-gallery-modal__image : product-gallery-modal__image--main : d-flex-cc : "
 							>
 								<div class="product-gallery-modal__image-inner : covered-pointer : d-flex-cc">
 									<img
@@ -3415,6 +3432,7 @@
 						</div>
 									</div>
 			</div>
+			<div class="swiper-pagination"></div>
 		</div>
 	</div>
 </div>
